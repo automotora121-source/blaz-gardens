@@ -92,7 +92,7 @@ export function Hero() {
         </h1>
         <p
           style={{ "--d": "120ms" } as React.CSSProperties}
-          className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-on-image/85 sm:text-lg"
+          className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-white sm:text-lg"
         >
           {hero.subtitle}
         </p>

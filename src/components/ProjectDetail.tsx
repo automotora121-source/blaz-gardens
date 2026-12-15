@@ -14,8 +14,8 @@ export function ProjectDetail({ project }: { project: Project }) {
             <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-wider text-accent-light">{project.category}</p>
               <h1 className="mt-4 font-display text-5xl font-bold leading-[0.9] text-on-footer sm:text-7xl">{project.title}</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-footer-muted">{project.summary}</p>
-              <p className="mt-3 text-sm text-on-footer-muted">Imágenes ilustrativas.</p>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white">{project.summary}</p>
+              <p className="mt-3 text-sm text-white">Imágenes ilustrativas.</p>
             </div>
           </div>
         </section>

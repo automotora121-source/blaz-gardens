@@ -24,7 +24,7 @@ export function CompanyPage() {
         <GreenBackdrop name="arreglo-de-jardines" />
         <div className="container-site py-16 md:py-24">
           <h1 className="font-display text-5xl font-bold leading-[0.95] sm:text-7xl">{site.brand.name}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-footer-muted">{site.hero.title} {site.hero.highlight}. Jardinería y paisajismo en Uruguay.</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white">{site.hero.title} {site.hero.highlight}. Jardinería y paisajismo en Uruguay.</p>
         </div>
       </section>
 

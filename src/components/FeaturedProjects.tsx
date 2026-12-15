@@ -13,7 +13,7 @@ export function FeaturedProjects() {
           <h2 className="font-display text-4xl font-bold leading-[0.95] sm:text-5xl">
             {content.title}
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-on-footer-muted">{content.intro}</p>
+          <p className="mt-5 text-lg leading-relaxed text-white">{content.intro}</p>
         </div>
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {content.items.map((item, i) => (
