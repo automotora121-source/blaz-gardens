@@ -1,4 +1,5 @@
 import { Photo } from "./Photo";
+import { GreenBackdrop } from "./GreenBackdrop";
 import { site } from "@/config";
 import { Reveal } from "./Reveal";
 
@@ -6,14 +7,7 @@ export function FeaturedProjects() {
   const content = site.featuredProjects;
   return (
     <section id="proyectos" className="relative isolate overflow-hidden bg-footer text-on-footer">
-      <Photo
-        src={content.background.src}
-        alt={content.background.alt}
-       
-       
-        className="-z-20 object-cover object-center opacity-25"
-      />
-      <div className="absolute inset-0 -z-10 bg-footer/90" />
+      <GreenBackdrop name="poda" />
       <div className="container-site py-16 md:py-24">
         <div className="max-w-3xl">
           <h2 className="font-display text-4xl font-bold leading-[0.95] sm:text-5xl">

@@ -3,6 +3,7 @@ import { site } from "@/config";
 import type { IconName } from "@/config/types";
 import { services } from "@/data/services";
 import { Photo } from "./Photo";
+import { GreenBackdrop } from "./GreenBackdrop";
 import { Icon } from "./Icons";
 
 const icons: Record<string, IconName> = {
@@ -19,7 +20,8 @@ export function CompanyPage() {
   const intro = site.companyIntro;
   return (
     <main>
-      <section className="bg-footer text-on-footer">
+      <section className="relative isolate overflow-hidden bg-footer text-on-footer">
+        <GreenBackdrop name="arreglo-de-jardines" />
         <div className="container-site py-16 md:py-24">
           <h1 className="font-display text-5xl font-bold leading-[0.95] sm:text-7xl">{site.brand.name}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-footer-muted">{site.hero.title} {site.hero.highlight}. Jardinería y paisajismo en Uruguay.</p>

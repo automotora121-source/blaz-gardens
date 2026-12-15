@@ -1,11 +1,14 @@
 import { Photo } from "./Photo";
+import { GreenBackdrop } from "./GreenBackdrop";
 import type { Service } from "@/data/services";
 import { Icon } from "./Icons";
 
 export function ServiceDetail({ service }: { service: Service }) {
   return (
     <main>
-      <section className="bg-footer text-on-footer">
+      <section className="relative isolate overflow-hidden bg-footer text-on-footer">
+        {/* Fondo distinto de la foto principal de la página */}
+        <GreenBackdrop name={service.intro.image.src.endsWith("arreglo-de-jardines") ? "poda" : "arreglo-de-jardines"} />
         <div className="container-site grid gap-10 py-16 md:grid-cols-[1fr_1.05fr] md:items-center md:gap-16 md:py-24">
         <div>
           <h1 className="font-display text-5xl font-bold leading-[0.9] text-on-footer sm:text-7xl">{service.title}</h1>
