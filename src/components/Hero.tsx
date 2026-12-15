@@ -105,10 +105,10 @@ export function Hero() {
             href={waLink(whatsapp.messages.general)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-base font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-7 py-4 text-base font-semibold text-on-accent transition-colors hover:bg-accent-hover"
           >
             <WhatsAppIcon className="h-5 w-5" />
-            {hero.cta}
+            {whatsapp.buttonLabel}
           </a>
           {hero.secondaryCta && (
             <a
