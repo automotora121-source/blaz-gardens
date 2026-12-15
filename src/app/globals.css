@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Los valores reales vienen de src/config/<cliente>.ts (ver layout.tsx) */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-alt: var(--c-surface-alt);
+  --color-card: var(--c-card);
+  --color-accent-light: var(--c-accent-light);
+  --color-overlay: var(--c-overlay);
+  --color-on-image: var(--c-on-image);
+  --color-line: var(--c-border);
+  --color-ink: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-on-accent: var(--c-on-accent);
+  --color-footer: var(--c-footer);
+  --color-on-footer: var(--c-on-footer);
+  --color-on-footer-muted: var(--c-on-footer-muted);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-brand: var(--font-montserrat);
+}
+
+/* Contenedor único: cambiá el ancho máximo y el padding lateral acá */
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-7xl); /* 1280px */
+  padding-inline: calc(var(--spacing) * 5); /* px-5 mobile */
+  @media (min-width: 48rem) {
+    padding-inline: calc(var(--spacing) * 8); /* px-8 desktop */
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+
+/* Anillo del botón flotante: pulsa ~1 s y descansa el resto del ciclo de 3 s */
+@keyframes wa-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  30%, 100% { transform: scale(1.7); opacity: 0; }
+}
+
+.wa-ping {
+  animation: wa-ping 3s ease-out infinite;
+}
+
+/* Entrada del hero: corre sola al cargar (sin JS ni scroll) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-rise {
+  animation: rise 700ms ease-out var(--d, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Lugar reservado para una foto que todavía no está */
+.photo-placeholder {
+  background: linear-gradient(150deg, var(--c-surface-alt), color-mix(in srgb, var(--c-accent) 34%, var(--c-surface-alt)));
+}

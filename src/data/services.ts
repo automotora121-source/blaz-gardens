@@ -1,0 +1,80 @@
+import type { IconName, Img } from "@/config/types";
+
+export type Service = {
+  slug: string;
+  title: string;
+  summary: string;
+  description: string;
+  intro: { paragraphs: string[]; image: Img };
+  included: { title: string; description: string; icon: IconName }[];
+  editorial: { title: string; paragraphs: string[]; image?: Img };
+  metadata: { title: string; description: string };
+};
+
+const photo = (name: string, alt: string): Img => ({ src: `/blaz/servicios/servicio-${name}`, alt });
+
+function service(
+  slug: string,
+  foto: string,
+  alt: string,
+  title: string,
+  summary: string,
+  paragraphs: string[],
+  included: [string, string, IconName][],
+  editorialTitle: string,
+  editorialParagraphs: string[],
+): Service {
+  return {
+    slug,
+    title,
+    summary,
+    description: summary,
+    intro: { paragraphs: [summary, ...paragraphs], image: photo(foto, alt) },
+    included: included.map(([t, description, icon]) => ({ title: t, description, icon })),
+    editorial: { title: editorialTitle, paragraphs: editorialParagraphs },
+    metadata: { title: `${title} | BLAZ Gardens`, description: summary },
+  };
+}
+
+export const services: Service[] = [
+  service("mantenimiento-de-jardines", "mantenimiento", "Jardinero recortando el borde del césped con bordeadora junto a un cantero con agapantos", "Mantenimiento de jardines",
+    "Cuidado integral para que tu jardín luzca siempre perfecto.",
+    ["Un jardín necesita atención constante. Nos ocupamos de él para que puedas disfrutarlo sin tener que estar pendiente de cada detalle."],
+    [["Cuidado integral", "Miramos el jardín como un conjunto: césped, plantas y canteros.", "leaf"], ["Prolijidad", "Bordes, canteros y espacios ordenados.", "scissors"], ["Seguimiento", "Atención a lo que cada planta va necesitando.", "check"]],
+    "Que se note el cuidado", ["Cada jardín es distinto. Contanos cómo es el tuyo y qué esperás de él, y te decimos cómo podemos cuidarlo.", "Un jardín cambia a lo largo del año: el césped crece, las plantas piden poda y los canteros se desordenan. Mantenerlo al día evita que las tareas se acumulen y que recuperarlo lleve más trabajo.", "Contanos qué tiene tu jardín, qué partes te preocupan y cómo te gusta verlo. Las consultas y los presupuestos son sin costo."]),
+  service("fumigacion-y-control-de-plagas", "fumigacion", "Persona con máscara y guantes fumigando arbustos con una mochila pulverizadora", "Fumigación y control de plagas",
+    "Protegemos tus plantas de plagas e insectos dañinos.",
+    ["Las plagas pueden afectar el aspecto y la salud de las plantas. Si ves hojas dañadas o insectos, consultanos y vemos cómo actuar."],
+    [["Fumigación", "Aplicación orientada a proteger tus plantas.", "spray"], ["Control de plagas", "Trabajo sobre insectos dañinos.", "bug"], ["Protección", "El objetivo es que tus plantas sigan sanas.", "shield"]],
+    "Actuar a tiempo", ["Cuanto antes se detecta el problema, más fácil es cuidar las plantas. Mandanos una foto por WhatsApp y contanos qué notaste.", "Hojas comidas, manchas, cambios de color o insectos a la vista son señales para prestar atención. Si algo en tus plantas te llama la atención, vale la pena consultar.", "Contanos qué plantas están afectadas y desde cuándo lo notás. La consulta no tiene costo."]),
+  service("poda-talas-y-cercos", "poda", "Manos con guantes podando una rama con tijera, junto a un cerco vivo recortado", "Poda, talas y cercos",
+    "Poda profesional, tala segura y construcción de cercos vivos.",
+    ["Podar bien ordena el jardín y acompaña el crecimiento de las plantas. También hacemos talas y armamos cercos vivos."],
+    [["Poda profesional", "Cortes pensados para cada especie.", "scissors"], ["Tala segura", "Retiro de árboles trabajando con cuidado.", "tree"], ["Cercos vivos", "Construcción de cercos con plantas.", "leaf"]],
+    "Orden y seguridad", ["Contanos qué árboles, arbustos o cercos querés trabajar y coordinamos cómo hacerlo.", "La poda ayuda a ordenar las plantas y a que crezcan con mejor forma. Una tala, en cambio, requiere mirar bien el lugar y lo que hay alrededor antes de empezar.", "Si querés sumar privacidad o delimitar un espacio, un cerco vivo es una forma natural de hacerlo. Contanos qué tenés en mente; el presupuesto es sin costo."]),
+  service("arreglo-de-jardines", "arreglo-de-jardines", "Cantero con borde ondulado de adoquines, lavandas, agapantos y arbustos redondeados", "Arreglo de jardines",
+    "Diseño, renovación y embellecimiento de jardines.",
+    ["Podemos renovar un cantero, recuperar un sector o armar un jardín desde cero, según lo que el espacio necesite."],
+    [["Diseño", "Pensamos la disposición de plantas y espacios.", "compass"], ["Renovación", "Recuperamos canteros y sectores.", "sprout"], ["Embellecimiento", "Sumamos plantas y terminaciones.", "leaf"]],
+    "Un jardín a tu medida", ["Partimos de cómo está hoy el espacio y de cómo te gustaría usarlo. Con eso armamos la propuesta.", "No hace falta rehacer todo para que un jardín cambie. A veces alcanza con renovar un cantero, recuperar un sector del césped o sumar plantas donde hay un espacio vacío.", "Contanos cuánto tiempo querés dedicarle al mantenimiento y qué plantas te gustan, para tenerlo en cuenta. Las consultas son sin costo."]),
+  service("retiro-de-residuos", "retiro-de-residuos", "Dos bolsas de arpillera llenas de restos de poda junto a un rastrillo sobre el césped", "Retiro de residuos",
+    "Nos encargamos de dejar tu espacio limpio y libre de desechos.",
+    ["Después de una poda o una limpieza quedan restos. Los retiramos para que el espacio quede listo para usar."],
+    [["Retiro de restos", "Nos llevamos lo que queda del trabajo.", "truck"], ["Limpieza", "Dejamos el espacio despejado.", "check"], ["Espacio libre", "Sin desechos acumulados.", "home"]],
+    "Terminar es dejar limpio", ["Si tenés restos acumulados en tu jardín, escribinos y contanos qué hay para retirar.", "Ramas, hojas y restos de poda ocupan lugar y hacen que el jardín se vea descuidado, aunque el resto esté bien. Sacarlos cambia el aspecto del espacio.", "Para orientarte mejor, podés mandarnos una foto de lo que hay. El presupuesto es sin costo."]),
+  service("colocacion-de-panes-de-pasto", "panes-de-pasto", "Manos con guantes colocando un pan de pasto sobre la tierra preparada", "Colocación de panes de pasto",
+    "Instalación de pasto en panes para un acabado natural y uniforme.",
+    ["Los panes de pasto permiten cubrir el terreno con un césped parejo desde la colocación."],
+    [["Preparación", "El terreno se acondiciona antes de colocar.", "layers"], ["Colocación", "Instalamos los panes cuidando las uniones.", "grid"], ["Terminación", "Un acabado natural y uniforme.", "leaf"]],
+    "La base hace la diferencia", ["Un buen resultado empieza por el terreno. Contanos en qué estado está y qué superficie querés cubrir.", "Antes de colocar los panes conviene retirar el material en mal estado, nivelar la superficie y mejorar la tierra si hace falta. Así el pasto tiene una base pareja donde asentarse.", "Después de la colocación, el riego es clave mientras el césped se afirma. Contanos cómo regás hoy y lo tenemos en cuenta."]),
+  service("sistema-de-riego", "riego", "Aspersor regando el césped de un jardín con lavandas al fondo", "Sistema de riego",
+    "Instalación y mantenimiento de sistemas de riego eficientes y automatizados.",
+    ["Un sistema de riego bien instalado hace que cada sector reciba agua sin depender de regar a mano."],
+    [["Instalación", "Colocamos el sistema según tu jardín.", "drop"], ["Automatización", "Riego que funciona de forma programada.", "clock"], ["Mantenimiento", "Revisamos que siga funcionando bien.", "wrench"]],
+    "Agua donde hace falta", ["Ya sea para instalarlo o para revisar el que tenés, escribinos y vemos qué necesita.", "Cada sector del jardín puede necesitar agua de forma distinta: el césped, los canteros y los cercos no siempre piden lo mismo. Por eso conviene mirar el espacio antes de definir dónde va cada aspersor.", "Si ya tenés riego y notás zonas secas, charcos o aspersores que no funcionan bien, consultanos. El presupuesto es sin costo."]),
+];
+
+// Foto secundaria de la página de mantenimiento
+services[0].editorial.image = photo("mantenimiento-alt", "Jardinero perfilando el césped con bordeadora junto a un camino de baldosas");
+
+export const getService = (slug: string) => services.find((s) => s.slug === slug);

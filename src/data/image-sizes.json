@@ -1,0 +1,47 @@
+{
+ "/blaz/hero-blaz": {
+  "src": "/blaz/hero-blaz.webp",
+  "width": 1920,
+  "height": 1080
+ },
+ "/blaz/servicios/servicio-arreglo-de-jardines": {
+  "src": "/blaz/servicios/servicio-arreglo-de-jardines.webp",
+  "width": 1448,
+  "height": 1086
+ },
+ "/blaz/servicios/servicio-fumigacion": {
+  "src": "/blaz/servicios/servicio-fumigacion.webp",
+  "width": 1448,
+  "height": 1086
+ },
+ "/blaz/servicios/servicio-mantenimiento-alt": {
+  "src": "/blaz/servicios/servicio-mantenimiento-alt.webp",
+  "width": 1448,
+  "height": 1086
+ },
+ "/blaz/servicios/servicio-mantenimiento": {
+  "src": "/blaz/servicios/servicio-mantenimiento.webp",
+  "width": 1448,
+  "height": 1086
+ },
+ "/blaz/servicios/servicio-panes-de-pasto": {
+  "src": "/blaz/servicios/servicio-panes-de-pasto.webp",
+  "width": 1448,
+  "height": 1086
+ },
+ "/blaz/servicios/servicio-poda": {
+  "src": "/blaz/servicios/servicio-poda.webp",
+  "width": 1448,
+  "height": 1086
+ },
+ "/blaz/servicios/servicio-retiro-de-residuos": {
+  "src": "/blaz/servicios/servicio-retiro-de-residuos.webp",
+  "width": 1448,
+  "height": 1086
+ },
+ "/blaz/servicios/servicio-riego": {
+  "src": "/blaz/servicios/servicio-riego.webp",
+  "width": 1448,
+  "height": 1086
+ }
+}

@@ -1,0 +1,189 @@
+import type { Review, SiteConfig } from "./types";
+import { projects } from "@/data/projects";
+import { services } from "@/data/services";
+
+const CTA = "Consultas y presupuestos sin costo";
+
+// Reseñas de prueba: salen de .env.local (fuera de git) y solo con `npm run dev`
+const resenasDePrueba: Review[] =
+  process.env.NODE_ENV === "development" ? JSON.parse(process.env.NEXT_PUBLIC_RESENAS_PRUEBA || "[]") : [];
+
+export const blazGardens: SiteConfig = {
+  brand: {
+    name: "BLAZ Gardens",
+    logoText: "BLAZ",
+    tagline: "Gardens",
+    // logo: completo (footer). logoEmblema: sin "Gardens", para que se lea en el navbar
+    logo: { src: "/marca/logo.png", alt: "Logo de BLAZ Gardens" },
+    logoEmblema: "/marca/logo-emblema.png",
+    // Pegar la URL completa de cada red. Mientras esté vacía, el ícono no se muestra.
+    instagram: { handle: "@blaz_gardens", url: "https://www.instagram.com/blaz_gardens/" },
+    tiktok: { handle: "@blaz.gardens", url: "" }, // https://www.tiktok.com/@blaz.gardens (confirmar)
+    facebook: { handle: "BLAZ Gardens", url: "" },
+    location: "Trabajamos en Uruguay",
+    phone: { display: "+598 91 961 959", href: "tel:+59891961959" },
+  },
+
+  meta: {
+    title: "BLAZ Gardens | Jardinería y paisajismo en Uruguay",
+    description: "Transformamos y cuidamos tus espacios verdes. Jardinería y paisajismo en Uruguay. Consultas y presupuestos sin costo.",
+    lang: "es-UY",
+  },
+
+  // url: dominio pendiente. Completarlo (ej. "https://midominio.uy") antes de activar indexar.
+  seo: { indexar: false, url: "" },
+
+  theme: {
+    background: "#ffffff",
+    surface: "#f4f6f0",
+    surfaceAlt: "#e4ebdd",
+    card: "#ffffff",
+    border: "#d3ddcb",
+    text: "#0c0f0c", // negro
+    muted: "#4c574d",
+    accent: "#3d741f", // verde hoja
+    accentHover: "#2f5c17",
+    accentLight: "#a8d672",
+    overlay: "#0d2418",
+    onImage: "#ffffff",
+    onAccent: "#ffffff",
+    footer: "#12301f", // verde bosque
+    onFooter: "#ffffff",
+    onFooterMuted: "#c6d6c8",
+  },
+
+  whatsapp: {
+    number: "59891961959",
+    display: "+598 91 961 959",
+    buttonLabel: "Presupuesto sin costo",
+    floatingAriaLabel: "Consultá por WhatsApp",
+    floating: {
+      pillLabel: "Hablemos de tu jardín",
+      bubbleText: "",
+      bubbleCloseLabel: "Cerrar mensaje",
+      bubbleDelaySeconds: 8,
+      showAfterScroll: -1, // visible desde que carga la página
+    },
+    messages: {
+      general: "Hola, vi la página de BLAZ Gardens y quiero pedir un presupuesto.",
+      floating: "Hola, vi la página de BLAZ Gardens y quiero hacer una consulta.",
+      product: "Hola, quiero consultar por {producto}.",
+    },
+  },
+
+  nav: {
+    ariaLabel: "Principal",
+    servicios: "Servicios",
+    trabajos: "Proyectos",
+    nosotros: "Nosotros",
+    contacto: "Contacto",
+    menuOpenLabel: "Abrir menú",
+    menuCloseLabel: "Cerrar menú",
+  },
+
+  sections: {
+    header: true,
+    hero: true,
+    marquee: true,
+    clients: false,
+    categories: true,
+    gallery: true,
+    whyUs: true,
+    kpis: false,
+    reviews: true,
+    contact: true,
+    footer: true,
+    floatingWhatsapp: true,
+  },
+
+  marquee: { items: [CTA, "Jardinería y paisajismo en Uruguay"], durationSeconds: 60 },
+
+  clients: { title: "", items: [] },
+
+  hero: {
+    title: "Transformamos y cuidamos tus",
+    highlight: "espacios verdes",
+    subtitle: "Tu jardín, nuestro compromiso. Calidad, experiencia y pasión por lo verde.",
+    fotos: [{ src: "/blaz/hero-blaz", alt: "Jardín con césped, cantero de borde ondulado, lavandas y agapantos junto a una casa" }],
+    dotLabel: "Ver foto {n}",
+    cta: CTA,
+    secondaryCta: { label: "Ver servicios", href: "#servicios" },
+  },
+
+  categories: { title: "", cardCta: "", items: [] },
+
+  companyIntro: {
+    title: "Tu jardín, nuestro compromiso",
+    text: "Somos BLAZ Gardens: hacemos jardinería y paisajismo en Uruguay. Desde el mantenimiento de todos los días hasta un jardín nuevo desde cero, trabajamos para que tu espacio verde se vea prolijo y se disfrute.",
+    highlight: "Calidad, experiencia y pasión por lo verde",
+  },
+
+  servicesPreview: {
+    title: "Servicios",
+    intro: "",
+    items: services.map((service) => ({
+      name: service.title,
+      description: service.summary,
+      href: `/servicios/${service.slug}`,
+      image: service.intro.image,
+    })),
+  },
+
+  sectors: { title: "", intro: "", items: [] },
+
+  featuredProjects: {
+    title: "Proyectos",
+    intro: "Algunos de los jardines y canteros en los que trabajamos. Imágenes ilustrativas.",
+    background: { src: "", alt: "" },
+    items: projects.map((project) => ({
+      name: project.title,
+      type: project.category,
+      href: `/proyectos/${project.slug}`,
+      image: project.coverImage,
+      position: project.coverPosition,
+    })),
+  },
+
+  faq: {
+    title: "Preguntas frecuentes",
+    items: [
+      { question: "¿La consulta o el presupuesto tienen costo?", answer: "No. Las consultas y los presupuestos son sin costo." },
+      { question: "¿Cómo pido un presupuesto?", answer: "Escribinos por WhatsApp al +598 91 961 959 y contanos qué necesitás para tu jardín." },
+      { question: "¿Qué trabajos hacen?", answer: "Mantenimiento y arreglo de jardines, fumigación y control de plagas, poda, talas y cercos, retiro de residuos, colocación de panes de pasto y sistemas de riego." },
+    ],
+  },
+
+  gallery: { title: "", items: [] },
+  whyUs: { title: "", items: [] },
+  kpisIntro: "",
+  kpis: [],
+  // Solo reseñas reales, copiadas tal cual las escribió cada cliente. Ejemplo de una:
+  // { texto: "...", nombre: "Nombre I.", localidad: "Barrio", estrellas: 5, origen: "Google" },
+  reviews: [...resenasDePrueba],
+  reviewsSection: {
+    title: "Lo que dicen nuestros clientes",
+    cta: "Pedí tu presupuesto sin costo",
+    starsLabel: "{n} de 5 estrellas",
+  },
+
+  contact: {
+    title: "Contanos sobre tu jardín",
+    text: `${CTA}. Escribinos y contanos qué necesitás.`,
+    foto: { src: "/blaz/servicios/servicio-mantenimiento-alt", alt: "Jardinero perfilando el césped junto a un camino de baldosas", position: "30% center" },
+    form: {
+      nameLabel: "Nombre",
+      messageLabel: "¿Qué necesita tu jardín?",
+      messagePlaceholder: "Ej: poda y limpieza de canteros",
+      submit: "Enviar consulta por WhatsApp",
+      requiredError: "Completá este campo",
+      messageTemplate: "Hola, soy {nombre}. Quiero consultar por lo siguiente: {mensaje}",
+    },
+  },
+
+  footer: {
+    text: "Jardinería y paisajismo en Uruguay.",
+    contactTitle: "Contacto",
+    copyright: "© {year} {name}",
+    shipping: CTA,
+  },
+};
