@@ -75,10 +75,12 @@ export const projects: Project[] = [
     introParagraphs: [
       "Empezamos este jardín desde cero. Antes de plantar instalamos el sistema de riego y preparamos el terreno para que todo lo que viniera después tuviera una buena base.",
       "Retiramos el material que estaba en mal estado, incorporamos tierra abonada y nivelamos la superficie.",
+      "Empezar de cero permite pensar el jardín completo antes de plantar: por dónde pasa el riego, cómo queda el terreno y qué lugar ocupa cada planta.",
     ],
     workParagraphs: [
       "Colocamos pasto Axonopus y plantamos una línea de Eugenias junto al muro, que acompaña el borde del jardín y lo ordena.",
       "Para terminar, probamos cada aspersor para confirmar que el riego funcionara como debía.",
+      "Dejar el riego instalado desde el principio y una base bien nivelada ayuda a que el césped crezca parejo y el jardín quede listo para disfrutar, con las Eugenias marcando el límite junto al muro.",
     ],
     details: [
       { label: "Tipo de trabajo", value: "Jardín desde cero", icon: "sprout" },
@@ -106,10 +108,12 @@ export const projects: Project[] = [
     introParagraphs: [
       "Reformamos este cantero para darle una forma propia, con un diseño de líneas onduladas marcadas en adoquines.",
       "Las curvas le dan movimiento al espacio y enmarcan las plantas que sumamos en la reforma.",
+      "El borde de adoquines separa el cantero del césped y deja la forma bien definida a la vista, además de ordenar el espacio de las plantas.",
     ],
     workParagraphs: [
       "Combinamos agapantos, boj, cufeas y lavandas para sumar distintas formas y texturas dentro del mismo diseño.",
       "El resultado es un jardín equilibrado y de bajo mantenimiento, para disfrutar sin cuidados constantes.",
+      "Para quienes quieren un jardín prolijo sin dedicarle tiempo todos los días, un cantero bien pensado desde el diseño es una buena solución.",
     ],
     details: [
       { label: "Tipo de trabajo", value: "Reforma de cantero", icon: "sprout" },
@@ -135,10 +139,12 @@ export const projects: Project[] = [
     introParagraphs: [
       "Transformamos los canteros de este jardín, trabajando cada uno según lo que necesitaba.",
       "Uno lo rehicimos desde cero y otro lo recuperamos con una nueva colocación de pasto.",
+      "Cada cantero tenía un punto de partida distinto, por eso no aplicamos la misma solución en todos: en uno convenía rehacer y en otro alcanzaba con recuperar lo que ya estaba.",
     ],
     workParagraphs: [
       "En los nuevos espacios sumamos Dietes y boj, dos plantas que aportan forma y verde al conjunto.",
       "El resultado son canteros renovados y prolijos, que vuelven a darle presencia al jardín.",
+      "Renovar los canteros cambia la imagen de todo el jardín: con formas más claras y plantas que acompañan, el espacio se ve cuidado de un vistazo.",
     ],
     details: [
       { label: "Tipo de trabajo", value: "Transformación de canteros", icon: "sprout" },
@@ -163,10 +169,12 @@ export const projects: Project[] = [
     summary: "Poda y limpieza de un pino que estaba asfixiado por una enredadera de gran porte.",
     introParagraphs: [
       "Este pino estaba asfixiado por una enredadera de gran porte que cubría gran parte del árbol.",
+      "Una enredadera de gran porte puede cubrir el árbol por completo, quitarle luz y dificultar que circule el aire entre las ramas, y con el tiempo eso afecta su salud.",
     ],
     workParagraphs: [
       "Retiramos la enredadera que cubría gran parte del árbol, hicimos la poda correspondiente y lo liberamos para favorecer su desarrollo, mejorar la ventilación y la entrada de luz.",
       "Un buen mantenimiento a tiempo ayuda a conservar la salud y la seguridad de los árboles.",
+      "El trabajo se hizo en altura, sobre el propio árbol, y al terminar el pino quedó limpio y con la copa despejada.",
     ],
     details: [
       { label: "Tipo de trabajo", value: "Poda y limpieza de árbol", icon: "tree" },
@@ -188,9 +196,11 @@ export const projects: Project[] = [
     summary: "Instalación de riego automático, preparación del terreno y colocación de césped en panes.",
     introParagraphs: [
       "Instalamos el sistema de riego con su caja de válvulas y aspersores emergentes, y probamos cada uno antes de cerrar.",
+      "Un riego automático bien instalado reparte el agua en el jardín sin depender de regar a mano, y la caja de válvulas concentra las conexiones en un solo punto.",
     ],
     workParagraphs: [
       "Después preparamos y nivelamos el terreno y colocamos el césped en panes para un acabado parejo y natural.",
+      "Probar cada aspersor antes de cerrar permite ajustar lo que haga falta a tiempo, y la nivelación previa ayuda a que los panes apoyen parejos y el césped se vea uniforme.",
     ],
     details: [
       { label: "Tipo de trabajo", value: "Riego automático y césped", icon: "drop" },
