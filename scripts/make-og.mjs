@@ -37,9 +37,17 @@ const focus = {
   "servicios/fumigacion-y-control-de-plagas": "top",
 };
 
+// Fotos verticales: altura (0 a 1) del punto que queda en el centro del recorte
+const focusY = { "servicios/instalacion-y-armado-de-decks": 0.61 };
+
 async function og(out, slot, title) {
   const source = slot && photo(slot);
-  const image = source ? sharp(source).rotate().resize(W, H, { fit: "cover", position: focus[out] ?? "centre" }) : sharp(card(title));
+  let image = sharp(card(title));
+  if (source && focusY[out] !== undefined) {
+    const scaled = await sharp(source).rotate().resize({ width: W }).toBuffer({ resolveWithObject: true });
+    const top = Math.min(scaled.info.height - H, Math.max(0, Math.round(scaled.info.height * focusY[out] - H / 2)));
+    image = sharp(scaled.data).extract({ left: 0, top, width: W, height: H });
+  } else if (source) image = sharp(source).rotate().resize(W, H, { fit: "cover", position: focus[out] ?? "centre" });
   await image.jpeg({ quality: 80, mozjpeg: true }).toFile(`public/og/${out}.jpg`);
 }
 

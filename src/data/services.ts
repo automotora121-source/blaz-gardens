@@ -59,7 +59,7 @@ export const services: Service[] = [
     ["Podemos renovar un cantero, recuperar un sector o armar un jardín desde cero, según lo que el espacio necesite."],
     [["Diseño", "Pensamos la disposición de plantas y espacios.", "compass"], ["Renovación", "Recuperamos canteros y sectores.", "sprout"], ["Embellecimiento", "Sumamos plantas y terminaciones.", "leaf"]],
     "Un jardín a tu medida", ["Partimos de cómo está hoy el espacio y de cómo te gustaría usarlo. Con eso armamos la propuesta.", "No hace falta rehacer todo para que un jardín cambie. A veces alcanza con renovar un cantero, recuperar un sector del césped o sumar plantas donde hay un espacio vacío.", "Contanos cuánto tiempo querés dedicarle al mantenimiento y qué plantas te gustan, para tenerlo en cuenta. Las consultas son sin costo."]),
-  service("instalacion-y-armado-de-decks", "decks", "Foto del servicio de decks (pendiente)", "Instalación y armado de decks", "Diseño y construcción de decks de madera para patios, piscinas y jardines.",
+  service("instalacion-y-armado-de-decks", "decks", "Deck de madera recién barnizado sobre el césped, junto a un cerco de troncos", "Instalación y armado de decks", "Diseño y construcción de decks de madera para patios, piscinas y jardines.",
     ["Un deck bien armado convierte un patio, el borde de una piscina o un rincón del jardín en un lugar para quedarse. Nos ocupamos del diseño y de la construcción, de principio a fin.", "Lo pensamos junto con el resto del espacio verde para que el deck y el jardín se vean como un solo conjunto."],
     [["Diseño", "Pensamos el deck según el espacio y cómo querés usarlo.", "compass"], ["Construcción", "Armamos el deck de madera en tu patio, piscina o jardín.", "wrench"], ["Integración con el jardín", "El deck convive con el césped, los canteros y las plantas.", "leaf"]],
     "Pensado para tu espacio", ["Cada patio, piscina o jardín es distinto. Contanos dónde querés el deck y cómo pensás usarlo, y con eso armamos una propuesta.", "Las consultas y los presupuestos son sin costo: escribinos por WhatsApp y lo vemos."]),
@@ -80,8 +80,8 @@ export const services: Service[] = [
     "Agua donde hace falta", ["Ya sea para instalarlo o para revisar el que tenés, escribinos y vemos qué necesita.", "Cada sector del jardín puede necesitar agua de forma distinta: el césped, los canteros y los cercos no siempre piden lo mismo. Por eso conviene mirar el espacio antes de definir dónde va cada aspersor.", "Si ya tenés riego y notás zonas secas, charcos o aspersores que no funcionan bien, consultanos. El presupuesto es sin costo."]),
 ];
 
-// Sin foto real todavía: se comparte la imagen de la home
-services.find((x) => x.slug === "instalacion-y-armado-de-decks")!.og = "/og/home.jpg";
+// Foto vertical: el recorte se centra en el deck para que se vea entero
+services.find((x) => x.slug === "instalacion-y-armado-de-decks")!.intro.image.position = "center 75%";
 
 // Foto secundaria de la página de mantenimiento
 services[0].editorial.image = photo("mantenimiento-alt", "Jardinero perfilando el césped con bordeadora junto a un camino de baldosas");
