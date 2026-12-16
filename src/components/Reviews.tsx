@@ -1,5 +1,6 @@
 import { site } from "@/config";
 import { waLink } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "./Icons";
 
 function Star({ filled }: { filled: boolean }) {
   return (
@@ -65,8 +66,9 @@ export function Reviews() {
             href={waLink(site.whatsapp.messages.general)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hover"
           >
+            <WhatsAppIcon className="h-5 w-5" />
             {ui.cta}
           </a>
         </p>

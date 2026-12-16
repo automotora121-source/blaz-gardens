@@ -151,7 +151,7 @@ export const blazGardens: SiteConfig = {
     title: "Servicios para empresas",
     text: "Mantenimiento periódico de espacios verdes para empresas, edificios, comercios y complejos, con planes a medida.",
     points: ["Mantenimiento programado", "Un responsable de contacto", "Presupuesto según el espacio y la frecuencia", "Facturación para empresas"],
-    cta: "Pedí un presupuesto para tu empresa",
+    cta: "Pedí presupuesto para tu empresa",
   },
 
   faq: {
