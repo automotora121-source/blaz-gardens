@@ -191,7 +191,6 @@ export const blazGardens: SiteConfig = {
       { question: "¿Cada cuánto hacen las visitas?", answer: "La frecuencia la definimos según tu espacio y lo que necesite. Armamos un plan de visitas programadas a medida." },
       { question: "¿Trabajan con contrato mensual?", answer: "Armamos planes de mantenimiento a medida. Escribinos y vemos juntos qué modalidad se ajusta mejor a tu espacio." },
       { question: "¿Facturan?", answer: "Sí, trabajamos con facturación para empresas." },
-      { question: "¿Qué zonas cubren?", answer: "Trabajamos en Uruguay. Escribinos y te confirmamos si llegamos a tu zona." },
     ],
     finalTitle: "Pedí un presupuesto para tu empresa",
     finalText: "Contanos cómo es tu espacio y qué necesitás. Las consultas y los presupuestos son sin costo.",
