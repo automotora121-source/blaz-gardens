@@ -24,10 +24,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div className="grid gap-10 md:grid-cols-[1fr_0.8fr] md:items-start md:gap-16">
             <div className="order-2 md:order-1">
               <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">Sobre el proyecto</h2>
-              <div className="mt-5 space-y-5 text-lg leading-relaxed text-muted">{project.introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-
-              <h2 className="mt-12 font-display text-3xl font-bold text-ink sm:text-4xl">El trabajo realizado</h2>
-              <div className="mt-5 space-y-5 text-lg leading-relaxed text-muted">{project.workParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+              <div className="mt-5 space-y-5 text-lg leading-relaxed text-muted">{[...project.introParagraphs, ...project.workParagraphs].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
 
               {project.scopeItems && project.scopeItems.length > 0 && (
                 <>
