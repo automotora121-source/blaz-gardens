@@ -50,7 +50,7 @@ const focusY = {
   "proyectos": 0.45,
   "proyectos/jardin-desde-cero": 0.45,
   "proyectos/cantero-con-adoquines": 0.58,
-  "proyectos/transformacion-de-canteros": 0.6,
+  "proyectos/transformacion-de-canteros": 0.5,
   "proyectos/poda-y-puesta-a-punto-de-pino": 0.28,
   "proyectos/sistema-de-riego-y-colocacion-de-cesped": 0.45,
 };
