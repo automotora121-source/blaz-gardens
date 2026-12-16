@@ -14,6 +14,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-wider text-accent-light">{project.category}</p>
               <h1 className="mt-4 font-display text-5xl font-bold leading-[0.9] text-on-footer sm:text-7xl">{project.title}</h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white">{project.summary}</p>
             </div>
           </div>
         </section>
@@ -22,9 +23,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <section className="container-site py-16 md:py-24">
           <div className="grid gap-10 md:grid-cols-[1fr_0.8fr] md:items-start md:gap-16">
             <div className="order-2 md:order-1">
-              <p className="text-xl leading-relaxed text-ink">{project.summary}</p>
-
-              <h2 className="mt-12 font-display text-3xl font-bold text-ink sm:text-4xl">Sobre el proyecto</h2>
+              <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">Sobre el proyecto</h2>
               <div className="mt-5 space-y-5 text-lg leading-relaxed text-muted">{project.introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
 
               <h2 className="mt-12 font-display text-3xl font-bold text-ink sm:text-4xl">El trabajo realizado</h2>
