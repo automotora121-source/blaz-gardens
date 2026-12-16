@@ -16,7 +16,9 @@ function Star({ filled }: { filled: boolean }) {
 }
 
 export function Reviews() {
-  const { reviews, reviewsSection: ui } = site;
+  const { reviewsSection: ui } = site;
+  // Solo reseñas de 4 y 5 estrellas, con el texto tal cual lo escribió el cliente
+  const reviews = site.reviews.filter((r) => r.estrellas !== undefined && r.estrellas >= 4);
   if (!reviews.length) return null;
 
   return (
@@ -49,6 +51,14 @@ export function Reviews() {
             </li>
           ))}
         </ul>
+
+        {ui.googleUrl && (
+          <p className="mt-8 text-center">
+            <a href={ui.googleUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4 hover:text-accent-hover">
+              {ui.googleLabel}
+            </a>
+          </p>
+        )}
 
         <p className="mt-10 text-center">
           <a

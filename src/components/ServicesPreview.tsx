@@ -39,7 +39,7 @@ export function ServicesPreview() {
               </a>
             </Reveal>
           ))}
-          <li className="flex flex-col justify-center rounded-2xl bg-footer p-8 text-on-footer">
+          <li className="flex flex-col justify-center rounded-2xl bg-footer sm:col-span-2 lg:col-span-4 p-8 text-on-footer">
             <p className="font-display text-3xl font-bold leading-tight">{site.hero.cta}</p>
             <a href={waLink(site.whatsapp.messages.general)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
               Escribinos

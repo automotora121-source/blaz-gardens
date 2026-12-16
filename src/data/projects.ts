@@ -33,23 +33,16 @@ function project(p: Base): Project {
   };
 }
 
-// Imágenes ilustrativas (las mismas de los servicios) hasta tener fotos reales de cada trabajo
-const image = (name: string, alt: string): Img => ({ src: `/blaz/servicios/servicio-${name}`, alt });
-const fotos = {
-  cantero: image("arreglo-de-jardines", "Cantero con borde ondulado de adoquines, lavandas, agapantos y arbustos redondeados"),
-  borde: image("mantenimiento", "Jardinero recortando el borde del césped junto a un cantero con agapantos"),
-  camino: image("mantenimiento-alt", "Jardinero perfilando el césped junto a un camino de baldosas"),
-  panes: image("panes-de-pasto", "Manos con guantes colocando un pan de pasto sobre la tierra preparada"),
-  riego: image("riego", "Aspersor regando el césped de un jardín con lavandas al fondo"),
-  poda: image("poda", "Manos con guantes podando una rama junto a un cerco vivo recortado"),
-};
+// Fotos reales pendientes: mientras tanto se muestra un espacio neutro con el color de la marca
+// (el archivo no existe, así que <Photo> dibuja el fondo). Reemplazar por la foto real de cada trabajo.
+const pendiente = (alt: string): Img => ({ src: "/blaz/proyectos/pendiente", alt });
 
 export const projects: Project[] = [
   project({
     slug: "jardin-desde-cero",
-    coverImage: fotos.riego,
-    introImage: fotos.panes,
-    workImage: fotos.camino,
+    coverImage: pendiente("Foto del proyecto Jardín desde cero (pendiente)"),
+    introImage: pendiente("Foto de la preparación del terreno (pendiente)"),
+    workImage: pendiente("Foto de la prueba de aspersores (pendiente)"),
     title: "Jardín desde cero",
     category: "Jardín nuevo y riego",
     summary: "Armamos un jardín desde cero: riego, preparación del terreno, pasto Axonopus y una línea de Eugenias junto al muro.",
@@ -79,9 +72,9 @@ export const projects: Project[] = [
   }),
   project({
     slug: "cantero-con-adoquines",
-    coverImage: fotos.cantero,
-    introImage: fotos.borde,
-    workImage: fotos.riego,
+    coverImage: pendiente("Foto del proyecto Cantero con adoquines (pendiente)"),
+    introImage: pendiente("Foto del cantero terminado (pendiente)"),
+    workImage: pendiente("Foto del detalle de las curvas (pendiente)"),
     title: "Cantero con adoquines",
     category: "Reforma de cantero",
     summary: "Reformamos un cantero con líneas onduladas en adoquines y lo plantamos con agapantos, boj, cufeas y lavandas.",
@@ -109,9 +102,9 @@ export const projects: Project[] = [
   }),
   project({
     slug: "transformacion-de-canteros",
-    coverImage: fotos.panes,
-    introImage: fotos.borde,
-    workImage: fotos.poda,
+    coverImage: pendiente("Foto del proyecto Transformación de canteros (pendiente)"),
+    introImage: pendiente("Foto de los canteros terminados (pendiente)"),
+    workImage: pendiente("Foto del cantero rehecho (pendiente)"),
     title: "Transformación de canteros",
     category: "Canteros y césped",
     summary: "Rehicimos un cantero desde cero, recuperamos otro con nuevo pasto y creamos espacios con Dietes y boj.",

@@ -3,7 +3,6 @@
 import { mkdir, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import sharp from "sharp";
-import { projects } from "../src/data/projects.ts";
 import { services } from "../src/data/services.ts";
 
 const W = 1200;
@@ -44,11 +43,11 @@ async function og(out, slot, title) {
   await image.jpeg({ quality: 80, mozjpeg: true }).toFile(`public/og/${out}.jpg`);
 }
 
-for (const dir of ["public/og/servicios", "public/og/proyectos", "public/icons"]) await mkdir(dir, { recursive: true });
+for (const dir of ["public/og/servicios", "public/icons"]) await mkdir(dir, { recursive: true });
 await og("home", "/blaz/hero-blaz", "Jardinería y paisajismo en Uruguay");
 await og("nosotros", "/blaz/servicios/servicio-mantenimiento", "Tu jardín, nuestro compromiso");
-for (const s of services) await og(`servicios/${s.slug}`, s.intro.image.src, s.title);
-for (const p of projects) await og(`proyectos/${p.slug}`, p.coverImage.src, p.title);
+for (const s of services) if (s.og === undefined) await og(`servicios/${s.slug}`, s.intro.image.src, s.title);
+// Proyectos: usan /og/home.jpg hasta tener fotos reales (ahí volver a generar proyectos/<slug>.jpg)
 
 // Íconos: usa assets/logo.png si existe; si no, un monograma provisorio
 const mark = existsSync("assets/logo.png")

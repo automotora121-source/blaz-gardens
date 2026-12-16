@@ -127,6 +127,7 @@ export type SiteConfig = {
       floating: string;
       /** Se usa {producto} como variable en las cards */
       product: string;
+      business: string;
     };
   };
 
@@ -264,6 +265,17 @@ export type SiteConfig = {
     /** Botón de WhatsApp al final */
     cta: string;
     starsLabel: string; // {n} = cantidad
+    /** Link a la ficha de Google. Vacío = no se muestra */
+    googleUrl: string;
+    googleLabel: string;
+  };
+
+  /** Sección "Servicios para empresas" (antes de las preguntas frecuentes) */
+  businessServices: {
+    title: string;
+    text: string;
+    points: string[];
+    cta: string;
   };
 
   contact: {

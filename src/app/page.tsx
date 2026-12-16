@@ -9,6 +9,7 @@ import { Marquee } from "@/components/Marquee";
 import { CompanyIntro } from "@/components/CompanyIntro";
 import { ServicesPreview } from "@/components/ServicesPreview";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
+import { BusinessServices } from "@/components/BusinessServices";
 import { FAQ } from "@/components/FAQ";
 import { Reviews } from "@/components/Reviews";
 import { Contact } from "@/components/Contact";
@@ -24,18 +25,6 @@ export const metadata: Metadata = pageMetadata({
 
 const redes = [site.brand.instagram, site.brand.tiktok, site.brand.facebook].flatMap((red) => (red?.url ? [red.url] : []));
 
-// Solo las reseñas que tienen estrellas
-const estrellas = site.reviews.flatMap((r) => (r.estrellas ? [r.estrellas] : []));
-const aggregateRating = estrellas.length
-  ? {
-      "@type": "AggregateRating",
-      ratingValue: Number((estrellas.reduce((a: number, b) => a + b, 0) / estrellas.length).toFixed(1)),
-      reviewCount: estrellas.length,
-      bestRating: 5,
-      worstRating: 1,
-    }
-  : undefined;
-
 // Sin dirección ni horarios: no están definidos
 const localBusiness = {
   "@context": "https://schema.org",
@@ -48,7 +37,6 @@ const localBusiness = {
   telephone: site.brand.phone?.href.replace("tel:", ""),
   sameAs: redes.length ? redes : undefined,
   areaServed: { "@type": "Country", name: "Uruguay" },
-  aggregateRating,
   makesOffer: services.map((service) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: service.title, description: service.summary, url: `${siteUrl}/servicios/${service.slug}` },
@@ -67,6 +55,7 @@ export default function Home() {
         <CompanyIntro />
         <ServicesPreview />
         <FeaturedProjects />
+        <BusinessServices />
         <FAQ />
         {s.reviews && <Reviews />}
         {s.contact && <Contact />}

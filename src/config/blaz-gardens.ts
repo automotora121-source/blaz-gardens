@@ -26,7 +26,7 @@ export const blazGardens: SiteConfig = {
 
   meta: {
     title: "BLAZ Gardens | Jardinería y paisajismo en Uruguay",
-    description: "Transformamos y cuidamos tus espacios verdes. Jardinería y paisajismo en Uruguay. Consultas y presupuestos sin costo.",
+    description: "Jardinería y paisajismo en Uruguay: mantenimiento, decks y mantenimiento de jardines para empresas. Consultas y presupuestos sin costo.",
     lang: "es-UY",
   },
 
@@ -68,6 +68,7 @@ export const blazGardens: SiteConfig = {
       general: "Hola, vi la página de BLAZ Gardens y quiero pedir un presupuesto.",
       floating: "Hola, vi la página de BLAZ Gardens y quiero hacer una consulta.",
       product: "Hola, quiero consultar por {producto}.",
+      business: "Hola, quiero un presupuesto de mantenimiento para mi empresa.",
     },
   },
 
@@ -98,7 +99,9 @@ export const blazGardens: SiteConfig = {
 
   marquee: { items: [CTA, "Jardinería y paisajismo en Uruguay"], durationSeconds: 60 },
 
-  clients: { title: "", items: [] },
+  // Logos de empresas clientes: agregar { name, visible: true, logo: { src, width, height } }.
+  // Mientras no haya ninguno visible, la tira no se muestra.
+  clients: { title: "Empresas que confían en nosotros", items: [] },
 
   hero: {
     title: "Transformamos y cuidamos tus",
@@ -133,7 +136,7 @@ export const blazGardens: SiteConfig = {
 
   featuredProjects: {
     title: "Proyectos",
-    intro: "Algunos de los jardines y canteros en los que trabajamos. Imágenes ilustrativas.",
+    intro: "Algunos de los jardines y canteros en los que trabajamos.",
     background: { src: "", alt: "" },
     items: projects.map((project) => ({
       name: project.title,
@@ -144,12 +147,20 @@ export const blazGardens: SiteConfig = {
     })),
   },
 
+  businessServices: {
+    title: "Servicios para empresas",
+    text: "Mantenimiento periódico de espacios verdes para empresas, edificios, comercios y complejos, con planes a medida.",
+    points: ["Mantenimiento programado", "Un responsable de contacto", "Presupuesto según el espacio y la frecuencia", "Facturación para empresas"],
+    cta: "Pedí un presupuesto para tu empresa",
+  },
+
   faq: {
     title: "Preguntas frecuentes",
     items: [
       { question: "¿La consulta o el presupuesto tienen costo?", answer: "No. Las consultas y los presupuestos son sin costo." },
       { question: "¿Cómo pido un presupuesto?", answer: "Escribinos por WhatsApp al +598 91 961 959 y contanos qué necesitás para tu jardín." },
-      { question: "¿Qué trabajos hacen?", answer: "Mantenimiento y arreglo de jardines, fumigación y control de plagas, poda, talas y cercos, retiro de residuos, colocación de panes de pasto y sistemas de riego." },
+      { question: "¿Qué trabajos hacen?", answer: "Mantenimiento y arreglo de jardines, fumigación y control de plagas, poda, talas y cercos, retiro de residuos, colocación de panes de pasto, sistemas de riego e instalación y armado de decks." },
+      { question: "¿Hacen mantenimiento de jardines para empresas?", answer: "Sí. Hacemos mantenimiento periódico de espacios verdes para empresas, edificios, comercios y complejos, con planes a medida." },
     ],
   },
 
@@ -164,6 +175,8 @@ export const blazGardens: SiteConfig = {
     title: "Lo que dicen nuestros clientes",
     cta: "Pedí tu presupuesto sin costo",
     starsLabel: "{n} de 5 estrellas",
+    googleUrl: "", // link a la ficha de Google (pendiente)
+    googleLabel: "Ver todas las reseñas en Google",
   },
 
   contact: {
