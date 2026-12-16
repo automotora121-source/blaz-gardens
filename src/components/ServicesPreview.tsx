@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "./Icons";
 export function ServicesPreview() {
   const content = site.servicesPreview;
   return (
-    <section id="servicios" className="bg-surface">
+    <section id="servicios" className="bg-[color-mix(in_srgb,var(--c-accent)_8%,white)]">
       <div className="container-site py-16 md:py-24">
         <h2 className="mb-8 font-display text-4xl font-bold text-ink sm:text-5xl">{content.title}</h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -15,7 +15,7 @@ export function ServicesPreview() {
             <Reveal as="li" delay={i * 80} key={item.name}>
               <a
                 href={item.href}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-sm transition-colors hover:border-accent"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-b-4 border-line border-b-accent bg-card shadow-sm transition-colors duration-300 hover:border-footer hover:border-b-accent hover:bg-footer"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
                   <Photo
@@ -29,11 +29,11 @@ export function ServicesPreview() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-2xl font-bold leading-tight text-ink">
+                  <h3 className="font-display text-2xl font-bold leading-tight text-footer transition-colors duration-300 group-hover:text-white">
                     {item.name}
                   </h3>
-                  <p className="mt-3 max-w-md leading-relaxed text-muted">{item.description}</p>
-                  <span className="mt-auto inline-flex pt-6 font-semibold uppercase tracking-wider text-accent transition-transform group-hover:translate-x-1">
+                  <p className="mt-3 max-w-md leading-relaxed text-muted transition-colors duration-300 group-hover:text-white">{item.description}</p>
+                  <span className="mt-auto inline-flex pt-6 font-semibold uppercase tracking-wider text-accent transition group-hover:translate-x-1 group-hover:text-white">
                     Ver servicio →
                   </span>
                 </div>
