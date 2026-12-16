@@ -47,6 +47,7 @@ const focusY = {
   "servicios/retiro-de-residuos": 0.3,
   "servicios/colocacion-de-panes-de-pasto": 0.4,
   "servicios/sistema-de-riego": 0.5,
+  "proyectos": 0.45,
   "proyectos/jardin-desde-cero": 0.45,
   "proyectos/cantero-con-adoquines": 0.58,
   "proyectos/transformacion-de-canteros": 0.6,
@@ -70,6 +71,8 @@ await og("home", "/blaz/hero-blaz", "Jardinería y paisajismo en Uruguay");
 await og("nosotros", "/blaz/servicios/servicio-mantenimiento", "Tu jardín, nuestro compromiso");
 for (const s of services) if (s.og === undefined) await og(`servicios/${s.slug}`, s.intro.image.src, s.title);
 for (const p of projects) await og(`proyectos/${p.slug}`, p.coverImage.src, p.title);
+// Listado de proyectos: portada del primero
+await og("proyectos", projects[0].coverImage.src, "Proyectos");
 
 // Íconos: usa assets/logo.png si existe; si no, un monograma provisorio
 const mark = existsSync("assets/logo.png")

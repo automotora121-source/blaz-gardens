@@ -138,7 +138,11 @@ export const blazGardens: SiteConfig = {
     title: "Proyectos",
     intro: "Algunos de los jardines y canteros en los que trabajamos.",
     background: { src: "", alt: "" },
-    items: projects.map((project) => ({
+    // Proyectos que se muestran en la home, en este orden (el resto está en /proyectos)
+    items: ["jardin-desde-cero", "poda-y-puesta-a-punto-de-pino", "sistema-de-riego-y-colocacion-de-cesped"]
+      .map((slug) => projects.find((project) => project.slug === slug))
+      .filter((project) => project !== undefined)
+      .map((project) => ({
       name: project.title,
       type: project.category,
       href: `/proyectos/${project.slug}`,

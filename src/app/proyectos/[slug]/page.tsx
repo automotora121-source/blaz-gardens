@@ -28,5 +28,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const project = getProject((await params).slug);
   if (!project) notFound();
-  return <><JsonLd data={breadcrumbs({ name: "Proyectos", path: "/#proyectos" }, { name: project.title, path: `/proyectos/${project.slug}` })} /><Header /><ProjectDetail project={project} /><Contact /><Footer /><FloatingWhatsApp /></>;
+  return <><JsonLd data={breadcrumbs({ name: "Proyectos", path: "/proyectos" }, { name: project.title, path: `/proyectos/${project.slug}` })} /><Header /><ProjectDetail project={project} /><Contact /><Footer /><FloatingWhatsApp /></>;
 }

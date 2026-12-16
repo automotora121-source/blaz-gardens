@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Photo } from "./Photo";
 import { GreenBackdrop } from "./GreenBackdrop";
 import { site } from "@/config";
@@ -40,6 +41,11 @@ export function FeaturedProjects() {
             </Reveal>
           ))}
         </ul>
+        <div className="mt-10 flex justify-center">
+          <Link href="/proyectos" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
+            Ver todos los proyectos
+          </Link>
+        </div>
       </div>
     </section>
   );

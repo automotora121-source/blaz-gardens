@@ -40,8 +40,8 @@ const foto = (name: string, alt: string, position?: string): Img => ({ src: `${P
 export const projects: Project[] = [
   project({
     slug: "jardin-desde-cero",
-    coverImage: foto("jardin-cero-04-terminado", "Jardín terminado con césped parejo junto a un muro de ladrillos calados", "center 40%"),
-    coverPosition: "center 40%",
+    coverImage: foto("jardin-cero-04-terminado", "Jardín terminado con césped parejo junto a un muro de ladrillos calados", "center 20%"),
+    coverPosition: "center 20%",
     introImage: foto("jardin-cero-01-antes", "Terreno de tierra preparado junto al muro de ladrillos calados, antes de colocar el césped", "center 25%"),
     workImage: foto("jardin-cero-02-trabajo", "Integrante del equipo trabajando la tierra del jardín con una pala", "center 50%"),
     title: "Jardín desde cero",
@@ -79,7 +79,8 @@ export const projects: Project[] = [
     slug: "cantero-con-adoquines",
     coverImage: foto("cantero-02-terminado", "Cantero terminado junto a una pared de ladrillos, con borde curvo de adoquines y plantas", "center 55%"),
     coverPosition: "center 55%",
-    introImage: foto("cantero-01-durante", "Cantero con borde curvo de adoquines blancos y arbustos, durante el trabajo", "center 55%"),
+    introImage: foto("cantero-01-durante", "Cantero con borde curvo de adoquines blancos y arbustos, durante el trabajo", "center 45%"),
+    workImage: foto("cantero-01-durante", "Borde de adoquines blancos del cantero, con palas apoyadas en la tierra durante el trabajo", "center 90%"),
     title: "Cantero con adoquines",
     category: "Reforma de cantero",
     summary: "Reformamos un cantero con líneas onduladas en adoquines y lo plantamos con agapantos, boj, cufeas y lavandas.",
@@ -194,5 +195,9 @@ export const projects: Project[] = [
     ],
   }),
 ];
+
+export const PROJECTS_PER_PAGE = 6;
+export const projectPageCount = () => Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
+export const projectsPath = (page: number) => (page <= 1 ? "/proyectos" : `/proyectos/pagina/${page}`);
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
