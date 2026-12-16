@@ -37,10 +37,16 @@ const localBusiness = {
   telephone: site.brand.phone?.href.replace("tel:", ""),
   sameAs: redes.length ? redes : undefined,
   areaServed: { "@type": "Country", name: "Uruguay" },
-  makesOffer: services.map((service) => ({
-    "@type": "Offer",
-    itemOffered: { "@type": "Service", name: service.title, description: service.summary, url: `${siteUrl}/servicios/${service.slug}` },
-  })),
+  makesOffer: [
+    ...services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: service.title, description: service.summary, url: `${siteUrl}/servicios/${service.slug}` },
+    })),
+    {
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: site.empresasPage.heroTitle, description: site.empresasPage.heroText, url: `${siteUrl}/empresas` },
+    },
+  ],
 };
 
 export default function Home() {

@@ -15,6 +15,7 @@ export function Header() {
   const links = [
     sections.whyUs && { href: "/nosotros", label: nav.nosotros },
     sections.categories && { href: "/#servicios", label: nav.servicios },
+    { href: "/empresas", label: nav.empresas },
     sections.gallery && { href: "/proyectos", label: nav.trabajos },
     sections.contact && { href: "/#contacto", label: nav.contacto },
   ].filter(Boolean) as { href: string; label: string }[];

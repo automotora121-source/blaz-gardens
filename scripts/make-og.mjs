@@ -47,6 +47,7 @@ const focusY = {
   "servicios/retiro-de-residuos": 0.3,
   "servicios/colocacion-de-panes-de-pasto": 0.4,
   "servicios/sistema-de-riego": 0.5,
+  "empresas": 0.35,
   "proyectos": 0.45,
   "proyectos/jardin-desde-cero": 0.45,
   "proyectos/cantero-con-adoquines": 0.58,
@@ -69,6 +70,7 @@ async function og(out, slot, title) {
 for (const dir of ["public/og/servicios", "public/og/proyectos", "public/icons"]) await mkdir(dir, { recursive: true });
 await og("home", "/blaz/hero-blaz", "Jardinería y paisajismo en Uruguay");
 await og("nosotros", "/blaz/servicios/servicio-mantenimiento", "Tu jardín, nuestro compromiso");
+await og("empresas", "/blaz/servicios/servicio-mantenimiento-real", "Mantenimiento para empresas");
 for (const s of services) if (s.og === undefined) await og(`servicios/${s.slug}`, s.intro.image.src, s.title);
 for (const p of projects) await og(`proyectos/${p.slug}`, p.coverImage.src, p.title);
 // Listado de proyectos: portada del primero

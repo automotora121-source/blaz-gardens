@@ -1,12 +1,11 @@
-import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/config";
 import { waLink } from "@/lib/whatsapp";
+import { ClientsStrip } from "./ClientsStrip";
 import { Icon, WhatsAppIcon } from "./Icons";
 
 export function BusinessServices() {
-  const { businessServices: content, clients } = site;
-  // Tira de logos: solo con logos cargados y visibles
-  const logos = clients.items.flatMap((c) => (c.visible && c.logo ? [{ name: c.name, logo: c.logo }] : []));
+  const content = site.businessServices;
 
   return (
     <section id="empresas" aria-labelledby="empresas-title" className="bg-surface-alt py-16 md:py-24">
@@ -25,29 +24,26 @@ export function BusinessServices() {
               </li>
             ))}
           </ul>
-          <a
-            href={waLink(site.whatsapp.messages.business)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-4 py-3 text-[15px] font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:text-base md:col-start-1 md:row-start-2 md:w-auto md:self-start md:justify-self-start md:px-7"
-          >
-            <WhatsAppIcon className="h-5 w-5 shrink-0" />
-            {content.cta}
-          </a>
+          <div className="flex flex-col gap-3 md:col-start-1 md:row-start-2 md:flex-row md:self-start">
+            <a
+              href={waLink(site.whatsapp.messages.business)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-4 py-3 text-[15px] font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:text-base md:w-auto md:px-7"
+            >
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
+              {content.cta}
+            </a>
+            <Link
+              href="/empresas"
+              className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full border-2 border-footer px-6 py-3 font-semibold text-footer transition-colors hover:bg-footer hover:text-on-footer md:w-auto"
+            >
+              Ver más
+            </Link>
+          </div>
         </div>
 
-        {logos.length > 0 && (
-          <div className="mt-14 border-t border-line pt-10">
-            <h3 className="text-center text-sm font-bold uppercase tracking-wider text-muted">{clients.title}</h3>
-            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-              {logos.map(({ name, logo }) => (
-                <li key={name}>
-                  <Image src={logo.src} alt={name} width={logo.width} height={logo.height} style={{ width: logo.width, height: "auto" }} className="max-w-[40vw] object-contain" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <ClientsStrip className="mt-14 border-t border-line pt-10" />
       </div>
     </section>
   );

@@ -137,6 +137,7 @@ export type SiteConfig = {
     servicios: string;
     trabajos: string;
     nosotros: string;
+    empresas: string;
     contacto: string;
     menuOpenLabel: string;
     menuCloseLabel: string;
@@ -276,6 +277,28 @@ export type SiteConfig = {
     text: string;
     points: string[];
     cta: string;
+  };
+
+  /** Página /empresas */
+  empresasPage: {
+    metaTitle: string;
+    metaDescription: string;
+    heroTitle: string;
+    heroText: string;
+    cta: string;
+    forWhomTitle: string;
+    forWhom: { title: string; text: string; icon: IconName }[];
+    includesTitle: string;
+    /** `slug` = servicio al que enlaza; el texto sale del resumen de ese servicio */
+    includes: { title: string; slug: string; icon: IconName }[];
+    stepsTitle: string;
+    steps: string[];
+    whyTitle: string;
+    why: { title: string; text: string; icon: IconName }[];
+    faqTitle: string;
+    faq: { question: string; answer: string }[];
+    finalTitle: string;
+    finalText: string;
   };
 
   contact: {
