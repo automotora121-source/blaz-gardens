@@ -181,19 +181,10 @@ export const blazGardens: SiteConfig = {
       { title: "Retiro de residuos", slug: "retiro-de-residuos", icon: "truck" },
       { title: "Colocación de césped", slug: "colocacion-de-panes-de-pasto", icon: "grid" },
     ],
-    stepsTitle: "Cómo trabajamos",
-    steps: [
-      "Visita al lugar",
-      "Propuesta según el espacio y la frecuencia",
-      "Plan de mantenimiento programado",
-      "Un responsable de contacto durante todo el servicio",
-    ],
     whyTitle: "Por qué elegirnos",
-    why: [
-      { title: "Mantenimiento programado", text: "Un plan de trabajo ordenado para que el espacio esté siempre cuidado.", icon: "clock" },
-      { title: "Un responsable de contacto", text: "Una sola persona a quien consultar durante todo el servicio.", icon: "check" },
-      { title: "Presupuesto a medida", text: "Lo armamos según tu espacio y la frecuencia que necesites.", icon: "compass" },
-      { title: "Facturación para empresas", text: "Trabajamos con facturación para empresas.", icon: "shield" },
+    whyText: [
+      "Armamos un plan de mantenimiento programado para cada espacio, con la frecuencia que necesite, para que tus áreas verdes estén siempre prolijas sin que tengas que ocuparte.",
+      "Durante todo el servicio vas a tener un responsable de contacto, así siempre sabés con quién hablar. El presupuesto es a medida de tu espacio y facturamos a empresas.",
     ],
     faqTitle: "Preguntas frecuentes para empresas",
     faq: [

@@ -76,34 +76,12 @@ export function EmpresasPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16 md:py-24" aria-labelledby="como-title">
-        <div className="container-site">
-          <h2 id="como-title" className={h2}>{c.stepsTitle}</h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {c.steps.map((step, i) => (
-              <Reveal as="li" delay={i * 60} key={step}>
-                <div className="h-full rounded-2xl bg-footer p-6 text-on-footer">
-                  <span aria-hidden="true" className="font-display text-5xl font-bold text-accent-light">{i + 1}</span>
-                  <p className="mt-4 text-lg font-semibold leading-snug">{step}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24" aria-labelledby="por-que-title">
-        <div className="container-site">
+      <section className="bg-surface py-16 md:py-24" aria-labelledby="por-que-title">
+        <div className="container-site grid gap-8 md:grid-cols-[1fr_1.3fr] md:gap-16">
           <h2 id="por-que-title" className={h2}>{c.whyTitle}</h2>
-          <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-            {c.why.map((item) => (
-              <li key={item.title} className="border-t border-line py-6">
-                <Icon name={item.icon} className="h-10 w-10 text-accent" />
-                <h3 className="mt-5 font-display text-2xl font-bold leading-tight text-footer">{item.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-5 text-lg leading-relaxed text-muted">
+            {c.whyText.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
         </div>
       </section>
 

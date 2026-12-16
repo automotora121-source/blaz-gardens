@@ -291,10 +291,9 @@ export type SiteConfig = {
     includesTitle: string;
     /** `slug` = servicio al que enlaza; el texto sale del resumen de ese servicio */
     includes: { title: string; slug: string; icon: IconName }[];
-    stepsTitle: string;
-    steps: string[];
     whyTitle: string;
-    why: { title: string; text: string; icon: IconName }[];
+    /** Párrafos de "Por qué elegirnos" */
+    whyText: string[];
     faqTitle: string;
     faq: { question: string; answer: string }[];
     finalTitle: string;
