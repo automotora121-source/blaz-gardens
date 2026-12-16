@@ -4,6 +4,86 @@
   "width": 1920,
   "height": 1080
  },
+ "/blaz/proyectos/proyecto-cantero-01-durante": {
+  "src": "/blaz/proyectos/proyecto-cantero-01-durante.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-cantero-02-terminado": {
+  "src": "/blaz/proyectos/proyecto-cantero-02-terminado.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-canteros-entrada-01-antes": {
+  "src": "/blaz/proyectos/proyecto-canteros-entrada-01-antes.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-canteros-entrada-02-despues": {
+  "src": "/blaz/proyectos/proyecto-canteros-entrada-02-despues.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-jardin-cero-01-antes": {
+  "src": "/blaz/proyectos/proyecto-jardin-cero-01-antes.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-jardin-cero-02-trabajo": {
+  "src": "/blaz/proyectos/proyecto-jardin-cero-02-trabajo.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-jardin-cero-03-panes": {
+  "src": "/blaz/proyectos/proyecto-jardin-cero-03-panes.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-jardin-cero-04-terminado": {
+  "src": "/blaz/proyectos/proyecto-jardin-cero-04-terminado.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-jardin-cero-05-riego": {
+  "src": "/blaz/proyectos/proyecto-jardin-cero-05-riego.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-pino-01-antes": {
+  "src": "/blaz/proyectos/proyecto-pino-01-antes.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-pino-02-poda": {
+  "src": "/blaz/proyectos/proyecto-pino-02-poda.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-pino-03-despues": {
+  "src": "/blaz/proyectos/proyecto-pino-03-despues.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-riego-cesped-01-valvulas": {
+  "src": "/blaz/proyectos/proyecto-riego-cesped-01-valvulas.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-riego-cesped-02-aspersor": {
+  "src": "/blaz/proyectos/proyecto-riego-cesped-02-aspersor.webp",
+  "width": 1080,
+  "height": 1541
+ },
+ "/blaz/proyectos/proyecto-riego-cesped-03-panes": {
+  "src": "/blaz/proyectos/proyecto-riego-cesped-03-panes.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/proyectos/proyecto-riego-cesped-04-cesped": {
+  "src": "/blaz/proyectos/proyecto-riego-cesped-04-cesped.webp",
+  "width": 1080,
+  "height": 1541
+ },
  "/blaz/servicios/servicio-arreglo-de-jardines": {
   "src": "/blaz/servicios/servicio-arreglo-de-jardines.webp",
   "width": 1448,
@@ -24,6 +104,11 @@
   "width": 1448,
   "height": 1086
  },
+ "/blaz/servicios/servicio-mantenimiento-real": {
+  "src": "/blaz/servicios/servicio-mantenimiento-real.webp",
+  "width": 1080,
+  "height": 1842
+ },
  "/blaz/servicios/servicio-mantenimiento": {
   "src": "/blaz/servicios/servicio-mantenimiento.webp",
   "width": 1448,
@@ -34,6 +119,11 @@
   "width": 1448,
   "height": 1086
  },
+ "/blaz/servicios/servicio-poda-real": {
+  "src": "/blaz/servicios/servicio-poda-real.webp",
+  "width": 1080,
+  "height": 1842
+ },
  "/blaz/servicios/servicio-poda": {
   "src": "/blaz/servicios/servicio-poda.webp",
   "width": 1448,
@@ -43,6 +133,11 @@
   "src": "/blaz/servicios/servicio-retiro-de-residuos.webp",
   "width": 1448,
   "height": 1086
+ },
+ "/blaz/servicios/servicio-retiro-real": {
+  "src": "/blaz/servicios/servicio-retiro-real.webp",
+  "width": 1080,
+  "height": 1842
  },
  "/blaz/servicios/servicio-riego": {
   "src": "/blaz/servicios/servicio-riego.webp",

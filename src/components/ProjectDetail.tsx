@@ -28,9 +28,9 @@ export function ProjectDetail({ project }: { project: Project }) {
         </section>
 
         <section className="bg-surface">
-          <div className="container-site grid gap-10 py-16 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-16 md:py-24">
-            <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-2xl md:order-1"><Photo src={project.workImage.src} alt={project.workImage.alt} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: project.workImage.position }} /></div>
-            <div className="order-1 md:order-2">
+          <div className={`container-site grid gap-10 py-16 md:items-center md:gap-16 md:py-24 ${project.workImage ? "md:grid-cols-[1.05fr_1fr]" : ""}`}>
+            {project.workImage && <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-2xl md:order-1"><Photo src={project.workImage.src} alt={project.workImage.alt} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: project.workImage.position }} /></div>}
+            <div className={project.workImage ? "order-1 md:order-2" : "max-w-3xl"}>
               <h2 className="font-display text-4xl font-bold text-ink">{project.workTitle}</h2>
               <div className="mt-7 space-y-5 text-lg leading-relaxed text-muted">{project.workParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             </div>

@@ -3,6 +3,7 @@
 import { mkdir, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import sharp from "sharp";
+import { projects } from "../src/data/projects.ts";
 import { services } from "../src/data/services.ts";
 
 const W = 1200;
@@ -38,7 +39,20 @@ const focus = {
 };
 
 // Fotos verticales: altura (0 a 1) del punto que queda en el centro del recorte
-const focusY = { "servicios/instalacion-y-armado-de-decks": 0.61 };
+const focusY = {
+  "servicios/instalacion-y-armado-de-decks": 0.61,
+  "servicios/mantenimiento-de-jardines": 0.35,
+  "servicios/poda-talas-y-cercos": 0.35,
+  "servicios/arreglo-de-jardines": 0.55,
+  "servicios/retiro-de-residuos": 0.3,
+  "servicios/colocacion-de-panes-de-pasto": 0.4,
+  "servicios/sistema-de-riego": 0.5,
+  "proyectos/jardin-desde-cero": 0.45,
+  "proyectos/cantero-con-adoquines": 0.58,
+  "proyectos/transformacion-de-canteros": 0.6,
+  "proyectos/poda-y-puesta-a-punto-de-pino": 0.28,
+  "proyectos/sistema-de-riego-y-colocacion-de-cesped": 0.45,
+};
 
 async function og(out, slot, title) {
   const source = slot && photo(slot);
@@ -51,11 +65,11 @@ async function og(out, slot, title) {
   await image.jpeg({ quality: 80, mozjpeg: true }).toFile(`public/og/${out}.jpg`);
 }
 
-for (const dir of ["public/og/servicios", "public/icons"]) await mkdir(dir, { recursive: true });
+for (const dir of ["public/og/servicios", "public/og/proyectos", "public/icons"]) await mkdir(dir, { recursive: true });
 await og("home", "/blaz/hero-blaz", "Jardinería y paisajismo en Uruguay");
 await og("nosotros", "/blaz/servicios/servicio-mantenimiento", "Tu jardín, nuestro compromiso");
 for (const s of services) if (s.og === undefined) await og(`servicios/${s.slug}`, s.intro.image.src, s.title);
-// Proyectos: usan /og/home.jpg hasta tener fotos reales (ahí volver a generar proyectos/<slug>.jpg)
+for (const p of projects) await og(`proyectos/${p.slug}`, p.coverImage.src, p.title);
 
 // Íconos: usa assets/logo.png si existe; si no, un monograma provisorio
 const mark = existsSync("assets/logo.png")

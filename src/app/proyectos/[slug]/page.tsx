@@ -20,8 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: project.metadata.title,
     description: project.metadata.description,
     path: `/proyectos/${project.slug}`,
-    // Sin fotos reales todavía: se comparte la imagen de la home
-    image: { src: "/og/home.jpg", alt: "BLAZ Gardens · Jardinería y paisajismo" },
+    image: { src: `/og/proyectos/${project.slug}.jpg`, alt: project.coverImage.alt },
     type: "article",
   });
 }
