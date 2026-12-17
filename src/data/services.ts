@@ -68,7 +68,7 @@ export const services: Service[] = [
     ["Podar bien ordena el jardín y acompaña el crecimiento de las plantas. También hacemos talas y armamos cercos vivos."],
     [["Poda profesional", "Cortes pensados para cada especie.", "scissors"], ["Tala segura", "Retiro de árboles trabajando con cuidado.", "tree"], ["Cercos vivos", "Construcción de cercos con plantas.", "leaf"]],
     "Orden y seguridad", ["Contanos qué árboles, arbustos o cercos querés trabajar y coordinamos cómo hacerlo.", "La poda ayuda a ordenar las plantas y a que crezcan con mejor forma. Una tala, en cambio, requiere mirar bien el lugar y lo que hay alrededor antes de empezar.", "Si querés sumar privacidad o delimitar un espacio, un cerco vivo es una forma natural de hacerlo. Contanos qué tenés en mente; el presupuesto es sin costo."]),
-  service("sistema-de-riego", "/blaz/proyectos/proyecto-riego-cesped-01-valvulas", "Caja de válvulas del riego con cañerías negras y conexiones azules, abierta en la tierra", "Sistema de riego",
+  service("sistema-de-riego", "/blaz/servicios/servicio-riego-real", "Aspersor emergente regando el césped junto a un borde de baldosas", "Sistema de riego",
     "Instalación y mantenimiento de sistemas de riego eficientes y automatizados.",
     ["Un sistema de riego bien instalado hace que cada sector reciba agua sin depender de regar a mano."],
     [["Instalación", "Colocamos el sistema según tu jardín.", "drop"], ["Automatización", "Riego que funciona de forma programada.", "clock"], ["Mantenimiento", "Revisamos que siga funcionando bien.", "wrench"]],
@@ -98,7 +98,7 @@ const enfoque: Record<string, string> = {
   "arreglo-de-jardines": "center 55%",
   "retiro-de-residuos": "center 15%",
   "colocacion-de-panes-de-pasto": "center 40%",
-  "sistema-de-riego": "center 50%",
+  "sistema-de-riego": "center 45%",
   "instalacion-y-armado-de-decks": "center 75%",
 };
 for (const s of services) if (enfoque[s.slug]) s.intro.image.position = enfoque[s.slug];
@@ -113,8 +113,19 @@ const proyectosRelacionados: Record<string, string[]> = {
   "poda-talas-y-cercos": ["poda-y-puesta-a-punto-de-pino"],
 };
 
+// Servicios con galería armada a mano (en este orden)
+const galeriasPropias: Record<string, Img[]> = {
+  "sistema-de-riego": [
+    { src: "/blaz/proyectos/proyecto-riego-cesped-01-valvulas", alt: "Caja de válvulas del riego con cañerías negras y conexiones azules, abierta en la tierra" },
+    { src: "/blaz/servicios/riego-aspersor-muro", alt: "Aspersor emergente funcionando sobre el césped junto a un muro" },
+    { src: "/blaz/servicios/riego-programador", alt: "Programador de riego automático instalado en la pared" },
+    { src: "/blaz/servicios/riego-zanja-03-operario", alt: "Operario tendiendo la manguera de riego por una zanja junto al deck" },
+  ],
+};
+
 /** Hasta 4 fotos: la del servicio y las de sus proyectos relacionados, sin repetir */
 export function serviceGallery(service: Service): Img[] {
+  if (galeriasPropias[service.slug]) return galeriasPropias[service.slug];
   const all = [
     service.intro.image,
     ...(service.editorial.image ? [service.editorial.image] : []),

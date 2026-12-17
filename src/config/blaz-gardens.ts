@@ -4,16 +4,6 @@ import { services } from "@/data/services";
 
 const CTA = "Consultas y presupuestos sin costo";
 
-// Fotos propias de la card de la home (la página de cada servicio usa la suya).
-// Foto vertical: el recorte se centra en el aspersor y el chorro de agua.
-const cardImages: Record<string, { src: string; alt: string; position?: string }> = {
-  "sistema-de-riego": {
-    src: "/blaz/servicios/servicio-riego-real",
-    alt: "Aspersor emergente regando el césped junto a un borde de baldosas",
-    position: "center 45%",
-  },
-};
-
 // Reseñas de prueba: salen de .env.local (fuera de git) y solo con `npm run dev`
 const resenasDePrueba: Review[] =
   process.env.NODE_ENV === "development" ? JSON.parse(process.env.NEXT_PUBLIC_RESENAS_PRUEBA || "[]") : [];
@@ -139,7 +129,7 @@ export const blazGardens: SiteConfig = {
       name: service.title,
       description: service.summary,
       href: `/servicios/${service.slug}`,
-      image: cardImages[service.slug] ?? service.intro.image,
+      image: service.intro.image,
     })),
   },
 

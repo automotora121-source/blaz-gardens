@@ -84,6 +84,21 @@
   "width": 1080,
   "height": 1541
  },
+ "/blaz/servicios/riego-aspersor-muro": {
+  "src": "/blaz/servicios/riego-aspersor-muro.webp",
+  "width": 1080,
+  "height": 1842
+ },
+ "/blaz/servicios/riego-programador": {
+  "src": "/blaz/servicios/riego-programador.webp",
+  "width": 1080,
+  "height": 1541
+ },
+ "/blaz/servicios/riego-zanja-03-operario": {
+  "src": "/blaz/servicios/riego-zanja-03-operario.webp",
+  "width": 1080,
+  "height": 1541
+ },
  "/blaz/servicios/servicio-arreglo-de-jardines": {
   "src": "/blaz/servicios/servicio-arreglo-de-jardines.webp",
   "width": 1448,

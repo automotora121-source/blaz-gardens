@@ -42,7 +42,6 @@ const fotos = {
     foto("jardin-cero-02-trabajo", "Integrante del equipo trabajando la tierra del jardín con una pala"),
     foto("jardin-cero-03-panes", "Panes de césped colocados junto al terreno de tierra, con una carretilla al costado"),
     foto("jardin-cero-04-terminado", "Jardín terminado con césped parejo junto a un muro de ladrillos calados"),
-    foto("jardin-cero-05-riego", "Aspersor regando el césped recién colocado"),
   ],
   cantero: [
     foto("cantero-01-durante", "Cantero con borde curvo de adoquines blancos y arbustos, durante el trabajo"),
