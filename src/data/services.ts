@@ -1,4 +1,5 @@
 import type { IconName, Img } from "@/config/types";
+import { getProject } from "./projects";
 
 export type Service = {
   slug: string;
@@ -103,3 +104,21 @@ const enfoque: Record<string, string> = {
 for (const s of services) if (enfoque[s.slug]) s.intro.image.position = enfoque[s.slug];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
+
+// Proyectos cuyas fotos se suman a la galería de cada servicio
+const proyectosRelacionados: Record<string, string[]> = {
+  "sistema-de-riego": ["sistema-de-riego-y-colocacion-de-cesped"],
+  "colocacion-de-panes-de-pasto": ["sistema-de-riego-y-colocacion-de-cesped"],
+  "arreglo-de-jardines": ["cantero-con-adoquines", "transformacion-de-canteros"],
+  "poda-talas-y-cercos": ["poda-y-puesta-a-punto-de-pino"],
+};
+
+/** Hasta 4 fotos: la del servicio y las de sus proyectos relacionados, sin repetir */
+export function serviceGallery(service: Service): Img[] {
+  const all = [
+    service.intro.image,
+    ...(service.editorial.image ? [service.editorial.image] : []),
+    ...(proyectosRelacionados[service.slug] ?? []).flatMap((slug) => getProject(slug)?.gallery ?? []),
+  ];
+  return all.filter((image, i) => all.findIndex((other) => other.src === image.src) === i).slice(0, 4);
+}

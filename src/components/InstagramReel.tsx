@@ -82,8 +82,8 @@ export function InstagramReel({ url, className = "" }: { url: string; className?
 
   return (
     <div ref={sectionRef} className={`relative mx-auto w-full max-w-[400px] ${className}`}>
-      {/* En escritorio el video toma el alto de la grilla de fotos (absolute: no la estira) y se recorta si sobra */}
-      <div className="md:absolute md:inset-0 md:overflow-hidden md:rounded-xl md:bg-white">
+      {/* Sin recorte: si el video es más alto que las fotos, la grilla de fotos toma su altura */}
+      <div className="overflow-hidden rounded-xl bg-white">
         <div ref={embedRef} />
         {/* Respaldo mientras carga (o si Instagram no responde) */}
         {!loaded && (

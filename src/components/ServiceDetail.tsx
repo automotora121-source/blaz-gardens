@@ -1,6 +1,6 @@
 import { Photo } from "./Photo";
 import { GreenBackdrop } from "./GreenBackdrop";
-import type { Service } from "@/data/services";
+import { serviceGallery, type Service } from "@/data/services";
 import { Icon } from "./Icons";
 import { ProjectGallery } from "./ProjectGallery";
 
@@ -46,7 +46,7 @@ export function ServiceDetail({ service }: { service: Service }) {
         </div>
       </section>
 
-      <ProjectGallery images={[service.intro.image, service.editorial.image].filter((image) => image !== undefined)} reel={service.instagramReel} />
+      <ProjectGallery images={serviceGallery(service)} reel={service.instagramReel} />
     </main>
   );
 }
