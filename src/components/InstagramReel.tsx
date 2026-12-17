@@ -31,12 +31,11 @@ function loadEmbedScript(): Promise<void> {
 const escapeAttr = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 /**
- * "Mirá el trabajo en video": reel de Instagram insertado (embed oficial), que se
- * reproduce dentro de la página. embed.js se carga cuando la sección entra en pantalla.
+ * Reel de Instagram insertado (embed oficial), que se reproduce dentro de la página. embed.js se carga cuando la sección entra en pantalla.
  * Mientras carga (o si falla) queda un link "Ver en Instagram".
  */
-export function InstagramReel({ url, title = "Mirá el trabajo en video" }: { url: string; title?: string }) {
-  const sectionRef = useRef<HTMLElement>(null);
+export function InstagramReel({ url, className = "" }: { url: string; className?: string }) {
+  const sectionRef = useRef<HTMLDivElement>(null);
   const embedRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -82,19 +81,19 @@ export function InstagramReel({ url, title = "Mirá el trabajo en video" }: { ur
   }, [visible, url]);
 
   return (
-    <section ref={sectionRef} className="bg-surface py-16 md:py-24">
-      <div className="container-site">
-        <h2 className="text-center font-display text-4xl font-bold text-ink">{title}</h2>
-        <div className="relative mx-auto mt-8 w-full max-w-[400px]">
-          <div ref={embedRef} />
-          {/* Respaldo mientras carga (o si Instagram no responde) */}
-          {!loaded && <p className="py-4 text-center">
+    <div ref={sectionRef} className={`relative mx-auto w-full max-w-[400px] ${className}`}>
+      {/* En escritorio el video toma el alto de la grilla de fotos (absolute: no la estira) y se recorta si sobra */}
+      <div className="md:absolute md:inset-0 md:overflow-hidden md:rounded-xl md:bg-white">
+        <div ref={embedRef} />
+        {/* Respaldo mientras carga (o si Instagram no responde) */}
+        {!loaded && (
+          <p className="py-4 text-center">
             <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4 hover:text-accent-hover">
               Ver en Instagram
             </a>
-          </p>}
-        </div>
+          </p>
+        )}
       </div>
-    </section>
+    </div>
   );
 }

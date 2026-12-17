@@ -3,9 +3,14 @@
 import { Photo } from "./Photo";
 import { useCallback, useEffect, useState } from "react";
 import type { Img } from "@/config/types";
+import { InstagramReel } from "./InstagramReel";
 
 /** Galería del proyecto: todas las fotos del mismo tamaño; al tocar una se abre ampliada */
-export function ProjectGallery({ images, title = "Galería del proyecto" }: { images: Img[]; title?: string }) {
+// Las 4 primeras fotos van en una grilla de 2x2 al lado del video; todas cuadradas (si hay menos, queda un hueco)
+const TILE = "group relative block h-full w-full overflow-hidden rounded-xl bg-surface-alt focus:outline-none focus:ring-2 focus:ring-accent";
+
+/** Galería del trabajo: fotos cuadradas y, si hay, el reel de Instagram a la derecha (en celular, primero el video) */
+export function ProjectGallery({ images, reel, title = "Galería del trabajo" }: { images: Img[]; reel?: string; title?: string }) {
   const [active, setActive] = useState<number | null>(null);
   const close = () => setActive(null);
   const previous = useCallback(() => setActive((value) => (value === null ? null : (value - 1 + images.length) % images.length)), [images.length]);
@@ -31,20 +36,33 @@ export function ProjectGallery({ images, title = "Galería del proyecto" }: { im
     <section className="bg-surface py-16 md:py-24" aria-labelledby="project-gallery-title">
       <div className="container-site">
         <h2 id="project-gallery-title" className="font-display text-4xl font-bold text-ink">{title}</h2>
-        <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-          {images.map((image, index) => (
-            <li key={image.src}>
-              <button
-                type="button"
-                onClick={() => setActive(index)}
-                aria-label={`Ampliar foto ${index + 1} de ${images.length}: ${image.alt}`}
-                className="group relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-surface-alt focus:outline-none focus:ring-2 focus:ring-accent"
-              >
-                <Photo src={image.src} alt={image.alt} sizes="(min-width:768px) 33vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+        {(() => {
+          const tile = (image: Img, index: number, className = "") => (
+            <li key={image.src} className={`aspect-square ${className}`}>
+              <button type="button" onClick={() => setActive(index)} aria-label={`Ampliar foto ${index + 1} de ${images.length}: ${image.alt}`} className={TILE}>
+                <Photo src={image.src} alt={image.alt} sizes="(min-width:768px) 20vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
               </button>
             </li>
-          ))}
-        </ul>
+          );
+          if (!reel) {
+            // Sin video: todo el ancho, en 3 columnas cuadradas
+            return <ul className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">{images.map((image, i) => tile(image, i))}</ul>;
+          }
+          const head = images.slice(0, 4);
+          const rest = images.slice(4);
+          return (
+            <div className="mt-8 grid gap-3 md:grid-cols-3 md:gap-4">
+              <InstagramReel url={reel} className="order-last md:order-none md:col-start-3 md:row-start-1" />
+              {/* Grilla de 2x2: cuadrada en escritorio, así el video queda a su misma altura */}
+              <ul className="grid grid-cols-1 gap-3 md:col-span-2 md:grid-cols-2 md:row-start-1 md:content-start md:gap-4">
+                {head.map((image, i) => tile(image, i))}
+              </ul>
+              {rest.length > 0 && (
+                <ul className="grid grid-cols-1 gap-3 md:col-span-3 md:grid-cols-3 md:gap-4">{rest.map((image, i) => tile(image, i + 4))}</ul>
+              )}
+            </div>
+          );
+        })()}
       </div>
 
       {active !== null && (

@@ -2,7 +2,7 @@ import { Photo } from "./Photo";
 import { GreenBackdrop } from "./GreenBackdrop";
 import type { Service } from "@/data/services";
 import { Icon } from "./Icons";
-import { InstagramReel } from "./InstagramReel";
+import { ProjectGallery } from "./ProjectGallery";
 
 export function ServiceDetail({ service }: { service: Service }) {
   return (
@@ -46,7 +46,7 @@ export function ServiceDetail({ service }: { service: Service }) {
         </div>
       </section>
 
-      {service.instagramReel && <InstagramReel url={service.instagramReel} />}
+      <ProjectGallery images={[service.intro.image, service.editorial.image].filter((image) => image !== undefined)} reel={service.instagramReel} />
     </main>
   );
 }
