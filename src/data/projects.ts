@@ -18,6 +18,8 @@ export type Project = {
   /** Todas las fotos del proyecto, incluida la portada */
   gallery: Img[];
   metadata: { title: string; description: string };
+  /** Reel de Instagram (opcional): si falta, no se muestra la sección de video */
+  instagramReel?: string;
 };
 
 type Base = Omit<Project, "description" | "metadata">;
@@ -66,6 +68,7 @@ const fotos = {
 export const projects: Project[] = [
   project({
     slug: "jardin-desde-cero",
+    instagramReel: "https://www.instagram.com/reel/DaTCJukicsj/",
     coverImage: fotos.jardinCero[3],
     coverPosition: "center 20%",
     gallery: fotos.jardinCero,
@@ -161,6 +164,7 @@ export const projects: Project[] = [
   }),
   project({
     slug: "poda-y-puesta-a-punto-de-pino",
+    instagramReel: "https://www.instagram.com/reel/DdMB-HciKf0/",
     coverImage: fotos.pino[2],
     coverPosition: "center 20%",
     gallery: fotos.pino,
@@ -188,6 +192,7 @@ export const projects: Project[] = [
   }),
   project({
     slug: "sistema-de-riego-y-colocacion-de-cesped",
+    instagramReel: "https://www.instagram.com/reel/Dfu4hiRi97F/",
     coverImage: fotos.riego[3],
     coverPosition: "center 40%",
     gallery: fotos.riego,

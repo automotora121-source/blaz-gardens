@@ -2,6 +2,7 @@ import { Photo } from "./Photo";
 import type { Project } from "@/data/projects";
 import { Icon } from "./Icons";
 import { ProjectGallery } from "./ProjectGallery";
+import { InstagramReel } from "./InstagramReel";
 
 export function ProjectDetail({ project }: { project: Project }) {
   return (
@@ -50,6 +51,8 @@ export function ProjectDetail({ project }: { project: Project }) {
         </section>
 
         <ProjectGallery images={project.gallery} />
+
+        {project.instagramReel && <InstagramReel url={project.instagramReel} />}
       </main>
     </>
   );

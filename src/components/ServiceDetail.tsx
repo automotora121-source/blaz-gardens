@@ -2,6 +2,7 @@ import { Photo } from "./Photo";
 import { GreenBackdrop } from "./GreenBackdrop";
 import type { Service } from "@/data/services";
 import { Icon } from "./Icons";
+import { InstagramReel } from "./InstagramReel";
 
 export function ServiceDetail({ service }: { service: Service }) {
   return (
@@ -44,6 +45,8 @@ export function ServiceDetail({ service }: { service: Service }) {
           {service.editorial.image && <div className="relative aspect-[4/3] overflow-hidden rounded-2xl"><Photo src={service.editorial.image.src} alt={service.editorial.image.alt} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: service.editorial.image.position }} /></div>}
         </div>
       </section>
+
+      {service.instagramReel && <InstagramReel url={service.instagramReel} />}
     </main>
   );
 }

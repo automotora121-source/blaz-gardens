@@ -11,6 +11,8 @@ export type Service = {
   metadata: { title: string; description: string };
   /** Imagen para compartir; si falta se usa /og/servicios/<slug>.jpg */
   og?: string;
+  /** Reel de Instagram (opcional): si falta, no se muestra la sección de video */
+  instagramReel?: string;
 };
 
 const photo = (name: string, alt: string): Img =>
@@ -27,6 +29,7 @@ function service(
   included: [string, string, IconName][],
   editorialTitle: string,
   editorialParagraphs: string[],
+  instagramReel?: string,
 ): Service {
   return {
     slug,
@@ -37,6 +40,7 @@ function service(
     included: included.map(([t, description, icon]) => ({ title: t, description, icon })),
     editorial: { title: editorialTitle, paragraphs: editorialParagraphs },
     metadata: { title: `${title} | BLAZ Gardens`, description: summary },
+    instagramReel,
   };
 }
 
@@ -45,12 +49,14 @@ export const services: Service[] = [
     "Diseño, renovación y embellecimiento de jardines.",
     ["Podemos renovar un cantero, recuperar un sector o armar un jardín desde cero, según lo que el espacio necesite."],
     [["Diseño", "Pensamos la disposición de plantas y espacios.", "compass"], ["Renovación", "Recuperamos canteros y sectores.", "sprout"], ["Embellecimiento", "Sumamos plantas y terminaciones.", "leaf"]],
-    "Un jardín a tu medida", ["Partimos de cómo está hoy el espacio y de cómo te gustaría usarlo. Con eso armamos la propuesta.", "No hace falta rehacer todo para que un jardín cambie. A veces alcanza con renovar un cantero, recuperar un sector del césped o sumar plantas donde hay un espacio vacío.", "Contanos cuánto tiempo querés dedicarle al mantenimiento y qué plantas te gustan, para tenerlo en cuenta. Las consultas son sin costo."]),
+    "Un jardín a tu medida", ["Partimos de cómo está hoy el espacio y de cómo te gustaría usarlo. Con eso armamos la propuesta.", "No hace falta rehacer todo para que un jardín cambie. A veces alcanza con renovar un cantero, recuperar un sector del césped o sumar plantas donde hay un espacio vacío.", "Contanos cuánto tiempo querés dedicarle al mantenimiento y qué plantas te gustan, para tenerlo en cuenta. Las consultas son sin costo."],
+    "https://www.instagram.com/reel/Dbs9SzXioRY/"),
   service("colocacion-de-panes-de-pasto", "/blaz/proyectos/proyecto-riego-cesped-03-panes", "Integrante del equipo colocando panes de césped sobre la tierra nivelada", "Colocación de panes de pasto",
     "Instalación de pasto en panes para un acabado natural y uniforme.",
     ["Los panes de pasto permiten cubrir el terreno con un césped parejo desde la colocación."],
     [["Preparación", "El terreno se acondiciona antes de colocar.", "layers"], ["Colocación", "Instalamos los panes cuidando las uniones.", "grid"], ["Terminación", "Un acabado natural y uniforme.", "leaf"]],
-    "La base hace la diferencia", ["Un buen resultado empieza por el terreno. Contanos en qué estado está y qué superficie querés cubrir.", "Antes de colocar los panes conviene retirar el material en mal estado, nivelar la superficie y mejorar la tierra si hace falta. Así el pasto tiene una base pareja donde asentarse.", "Después de la colocación, el riego es clave mientras el césped se afirma. Contanos cómo regás hoy y lo tenemos en cuenta."]),
+    "La base hace la diferencia", ["Un buen resultado empieza por el terreno. Contanos en qué estado está y qué superficie querés cubrir.", "Antes de colocar los panes conviene retirar el material en mal estado, nivelar la superficie y mejorar la tierra si hace falta. Así el pasto tiene una base pareja donde asentarse.", "Después de la colocación, el riego es clave mientras el césped se afirma. Contanos cómo regás hoy y lo tenemos en cuenta."],
+    "https://www.instagram.com/reel/DWr_VVcgsTt/"),
   service("mantenimiento-de-jardines", "mantenimiento-real", "Integrante del equipo con casco y protección auditiva trabajando sobre un cerco de plantas, con hojas secas en el suelo", "Mantenimiento de jardines",
     "Cuidado integral para que tu jardín luzca siempre perfecto.",
     ["Un jardín necesita atención constante. Nos ocupamos de él para que puedas disfrutarlo sin tener que estar pendiente de cada detalle."],
@@ -65,11 +71,13 @@ export const services: Service[] = [
     "Instalación y mantenimiento de sistemas de riego eficientes y automatizados.",
     ["Un sistema de riego bien instalado hace que cada sector reciba agua sin depender de regar a mano."],
     [["Instalación", "Colocamos el sistema según tu jardín.", "drop"], ["Automatización", "Riego que funciona de forma programada.", "clock"], ["Mantenimiento", "Revisamos que siga funcionando bien.", "wrench"]],
-    "Agua donde hace falta", ["Ya sea para instalarlo o para revisar el que tenés, escribinos y vemos qué necesita.", "Cada sector del jardín puede necesitar agua de forma distinta: el césped, los canteros y los cercos no siempre piden lo mismo. Por eso conviene mirar el espacio antes de definir dónde va cada aspersor.", "Si ya tenés riego y notás zonas secas, charcos o aspersores que no funcionan bien, consultanos. El presupuesto es sin costo."]),
+    "Agua donde hace falta", ["Ya sea para instalarlo o para revisar el que tenés, escribinos y vemos qué necesita.", "Cada sector del jardín puede necesitar agua de forma distinta: el césped, los canteros y los cercos no siempre piden lo mismo. Por eso conviene mirar el espacio antes de definir dónde va cada aspersor.", "Si ya tenés riego y notás zonas secas, charcos o aspersores que no funcionan bien, consultanos. El presupuesto es sin costo."],
+    "https://www.instagram.com/reel/DduUQVNh6Vd/"),
   service("instalacion-y-armado-de-decks", "decks", "Deck de madera recién barnizado sobre el césped, junto a un cerco de troncos", "Instalación y armado de decks", "Diseño y construcción de decks de madera para patios, piscinas y jardines.",
     ["Un deck bien armado convierte un patio, el borde de una piscina o un rincón del jardín en un lugar para quedarse. Nos ocupamos del diseño y de la construcción, de principio a fin.", "Lo pensamos junto con el resto del espacio verde para que el deck y el jardín se vean como un solo conjunto."],
     [["Diseño", "Pensamos el deck según el espacio y cómo querés usarlo.", "compass"], ["Construcción", "Armamos el deck de madera en tu patio, piscina o jardín.", "wrench"], ["Integración con el jardín", "El deck convive con el césped, los canteros y las plantas.", "leaf"]],
-    "Pensado para tu espacio", ["Cada patio, piscina o jardín es distinto. Contanos dónde querés el deck y cómo pensás usarlo, y con eso armamos una propuesta.", "Las consultas y los presupuestos son sin costo: escribinos por WhatsApp y lo vemos."]),
+    "Pensado para tu espacio", ["Cada patio, piscina o jardín es distinto. Contanos dónde querés el deck y cómo pensás usarlo, y con eso armamos una propuesta.", "Las consultas y los presupuestos son sin costo: escribinos por WhatsApp y lo vemos."],
+    "https://www.instagram.com/reel/Df0mgiLi8fh/"),
   service("fumigacion-y-control-de-plagas", "fumigacion", "Persona con máscara y guantes fumigando arbustos con una mochila pulverizadora", "Fumigación y control de plagas",
     "Protegemos tus plantas de plagas e insectos dañinos.",
     ["Las plagas pueden afectar el aspecto y la salud de las plantas. Si ves hojas dañadas o insectos, consultanos y vemos cómo actuar."],
